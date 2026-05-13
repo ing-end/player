@@ -101,6 +101,20 @@ class JellyfinAPI {
     return response || []
   }
 
+  getBestImageUrl(mediaItem, maxWidth = 300, quality = 90) {
+    if (!mediaItem?.Id) return null
+
+    const imageTypes = ['Primary', 'Backdrop', 'Thumb']
+
+    for (const type of imageTypes) {
+      if (mediaItem.ImageTags?.[type]) {
+        return this.getImageUrl(mediaItem.Id, type, maxWidth, quality)
+      }
+    }
+
+    return null
+  }
+
   getImageUrl(itemId, imageType = 'Primary', maxWidth = 300, quality = 90) {
     const baseURL = authService.baseURL
     const token = authService.token
