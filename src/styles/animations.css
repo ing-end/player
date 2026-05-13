@@ -1,0 +1,55 @@
+/* Card Hover Effect */
+.card-hover {
+  transition: transform var(--transition-slow), box-shadow var(--transition-slow);
+}
+
+.card-hover:hover {
+  transform: scale(1.07) translateY(-8px);
+  box-shadow: var(--shadow-card), 0 0 0 2px rgba(229, 9, 20, 0.3);
+}
+
+/* Button Hover Effect */
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-button-hover);
+}
+
+/* Fade In Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn var(--transition-normal) ease forwards;
+}
+
+/* Loading Spinner */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
+/* Play Button Overlay */
+.play-overlay {
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+}
+
+.media-card:hover .play-overlay {
+  opacity: 1;
+}

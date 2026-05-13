@@ -1,0 +1,211 @@
+<h2>🎬 Jellyfin Desktop Player - 界面设计</h2>
+<p class="subtitle">整体布局与页面结构预览</p>
+
+<div class="section">
+  <h3>应用主界面结构</h3>
+  <p class="subtitle">采用经典的侧边栏 + 主内容区布局</p>
+
+  <div class="mockup">
+    <div class="mockup-header">应用主窗口（1280×720 最小分辨率）</div>
+    <div class="mockup-body" style="background: #1a1a2e; color: #fff; padding: 0; min-height: 500px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+      <div style="display: flex; height: 100%;">
+        <!-- 侧边栏 -->
+        <div style="width: 200px; background: #16213e; padding: 20px 0; display: flex; flex-direction: column;">
+          <div style="padding: 0 20px 20px; font-size: 18px; font-weight: bold; color: #e94560;">
+            🎬 JPlayer
+          </div>
+          <nav style="flex: 1;">
+            <div style="padding: 12px 20px; background: #0f3460; border-left: 3px solid #e94560; cursor: pointer;">
+              🏠 首页
+            </div>
+            <div style="padding: 12px 20px; cursor: pointer; opacity: 0.7;">
+              🎥 电影
+            </div>
+            <div style="padding: 12px 20px; cursor: pointer; opacity: 0.7;">
+              📺 剧集
+            </div>
+            <div style="padding: 12px 20px; cursor: pointer; opacity: 0.7;">
+              ⭐ 收藏
+            </div>
+            <div style="padding: 12px 20px; cursor: pointer; opacity: 0.7;">
+              ⏱ 最近观看
+            </div>
+          </nav>
+          <div style="padding: 20px; border-top: 1px solid #0f3460; font-size: 12px; opacity: 0.5;">
+            ⚙ 设置
+          </div>
+        </div>
+
+        <!-- 主内容区 -->
+        <div style="flex: 1; padding: 24px; overflow-y: auto;">
+          <!-- 顶部标题 -->
+          <div style="margin-bottom: 24px;">
+            <h2 style="margin: 0 0 8px; font-size: 28px;">🏠 首页</h2>
+            <p style="margin: 0; opacity: 0.6; font-size: 14px;">欢迎回来！继续你的观影之旅</p>
+          </div>
+
+          <!-- 继续观看区域 -->
+          <div style="margin-bottom: 32px;">
+            <h3 style="margin: 0 0 16px; font-size: 18px;">▶ 继续观看</h3>
+            <div style="display: flex; gap: 16px; overflow-x: auto;">
+              <div style="min-width: 200px; background: #0f3460; border-radius: 8px; overflow: hidden; cursor: pointer;">
+                <div style="height: 112px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; font-size: 32px;">🎬</div>
+                <div style="padding: 12px;">
+                  <div style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">星际穿越</div>
+                  <div style="font-size: 12px; opacity: 0.6;">观看至 01:23:45</div>
+                  <div style="height: 4px; background: #1a1a2e; border-radius: 2px; margin-top: 8px; overflow: hidden;">
+                    <div style="width: 65%; height: 100%; background: #e94560; border-radius: 2px;"></div>
+                  </div>
+                </div>
+              </div>
+              <div style="min-width: 200px; background: #0f3460; border-radius: 8px; overflow: hidden; cursor: pointer;">
+                <div style="height: 112px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); display: flex; align-items: center; justify-content: center; font-size: 32px;">📺</div>
+                <div style="padding: 12px;">
+                  <div style="font-size: 14px; font-weight: 600; margin-bottom: 4px;">进击的巨人 S4</div>
+                  <div style="font-size: 12px; opacity: 0.6;">E15 · 观看至 00:18:20</div>
+                  <div style="height: 4px; background: #1a1a2e; border-radius: 2px; margin-top: 8px; overflow: hidden;">
+                    <div style="width: 75%; height: 100%; background: #e94560; border-radius: 2px;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 最近添加 -->
+          <div>
+            <h3 style="margin: 0 0 16px; font-size: 18px;">✨ 最近添加</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px;">
+              <div style="background: #0f3460; border-radius: 8px; overflow: hidden; cursor: pointer; transition: transform 0.2s;">
+                <div style="height: 224px; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); display: flex; align-items: center; justify-content: center; font-size: 48px;">🎥</div>
+                <div style="padding: 12px;">
+                  <div style="font-size: 13px; font-weight: 600;">盗梦空间</div>
+                  <div style="font-size: 11px; opacity: 0.5; margin-top: 4px;">2010 · 科幻</div>
+                </div>
+              </div>
+              <div style="background: #0f3460; border-radius: 8px; overflow: hidden; cursor: pointer;">
+                <div style="height: 224px; background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); display: flex; align-items: center; justify-content: center; font-size: 48px;">📺</div>
+                <div style="padding: 12px;">
+                  <div style="font-size: 13px; font-weight: 600;">咒术回战 S2</div>
+                  <div style="font-size: 11px; opacity: 0.5; margin-top: 4px;">动画 · 2023</div>
+                </div>
+              </div>
+              <div style="background: #0f3460; border-radius: 8px; overflow: hidden; cursor: pointer;">
+                <div style="height: 224px; background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); display: flex; align-items: center; justify-content: center; font-size: 48px;">🎥</div>
+                <div style="padding: 12px;">
+                  <div style="font-size: 13px; font-weight: 600;">沙丘2</div>
+                  <div style="font-size: 11px; opacity: 0.5; margin-top: 4px;">2024 · 科幻</div>
+                </div>
+              </div>
+              <div style="background: #0f3460; border-radius: 8px; overflow: hidden; cursor: pointer;">
+                <div style="height: 224px; background: linear-gradient(135deg, #30cfd0 0%, #330867 100%); display: flex; align-items: center; justify-content: center; font-size: 48px;">🎥</div>
+                <div style="padding: 12px;">
+                  <div style="font-size: 13px; font-weight: 600;">奥本海默</div>
+                  <div style="font-size: 11px; opacity: 0.5; margin-top: 4px;">2023 · 传记</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>核心交互流程</h3>
+  
+  <div class="cards">
+    <div class="card" data-choice="flow-home" onclick="toggleSelect(this)">
+      <div class="card-image">
+        <div style="padding: 20px; text-align: center;">
+          <div style="font-size: 48px; margin-bottom: 12px;">🏠</div>
+          <h4 style="margin: 8px 0;">首页</h4>
+          <ul style="text-align: left; font-size: 14px; line-height: 1.8;">
+            <li>显示"继续观看"列表</li>
+            <li>展示最近添加的媒体</li>
+            <li>快速访问常用分类</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card-body">
+        <h3>首页仪表板</h3>
+        <p>个性化推荐 + 继续观看 + 最近添加</p>
+      </div>
+    </div>
+
+    <div class="card" data-choice="flow-library" onclick="toggleSelect(this)">
+      <div class="card-image">
+        <div style="padding: 20px; text-align: center;">
+          <div style="font-size: 48px; margin-bottom: 12px;">📚</div>
+          <h4 style="margin: 8px 0;">媒体库</h4>
+          <ul style="text-align: left; font-size: 14px; line-height: 1.8;">
+            <li>海报墙/卡片网格视图</li>
+            <li>支持筛选（类型/年份/评分）</li>
+            <li>排序选项</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card-body">
+        <h3>媒体库浏览</h3>
+        <p>电影/剧集分类浏览与搜索</p>
+      </div>
+    </div>
+
+    <div class="card" data-choice="flow-detail" onclick="toggleSelect(this)">
+      <div class="card-image">
+        <div style="padding: 20px; text-align: center;">
+          <div style="font-size: 48px; margin-bottom: 12px;">🎬</div>
+          <h4 style="margin: 8px 0;">详情页</h4>
+          <ul style="text-align: left; font-size: 14px; line-height: 1.8;">
+            <li>媒体详细信息（简介/评分/演员）</li>
+            <li>剧集选择器（针对剧集）</li>
+            <li>醒目的"播放"按钮</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card-body">
+        <h3>详情页面</h3>
+        <p>完整信息展示 + 播放入口</p>
+      </div>
+    </div>
+
+    <div class="card" data-choice="flow-playback" onclick="toggleSelect(this)">
+      <div class="card-image">
+        <div style="padding: 20px; text-align: center;">
+          <div style="font-size: 48px; margin-bottom: 12px;">▶️</div>
+          <h4 style="margin: 8px 0;">播放流程</h4>
+          <ul style="text-align: left; font-size: 14px; line-height: 1.8;">
+            <li>点击播放 → 获取文件路径</li>
+            <li>调用系统默认播放器</li>
+            <li>记录播放进度（可选）</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card-body">
+        <h3>本地播放器调用</h3>
+        <p>获取路径 → 打开本地播放器</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="pros-cons">
+  <div class="pros">
+    <h4>✅ 设计优势</h4>
+    <ul>
+      <li><strong>深色主题：</strong>护眼且符合影音应用调性</li>
+      <li><strong>侧边导航：</strong>清晰的信息架构，易于切换</li>
+      <li><strong>卡片式布局：</strong>视觉吸引力强，适合媒体展示</li>
+      <li><strong>进度条：</strong>直观显示观看进度</li>
+      <li><strong>响应式网格：</strong>自适应不同窗口大小</li>
+    </ul>
+  </div>
+  <div class="cons">
+    <h4>⚠️ 注意事项</h4>
+    <ul>
+      <li>需要确保 Jellyfin API 返回正确的文件路径</li>
+      <li>本地播放器需支持打开网络路径/SMB 路径</li>
+      <li>首次使用需要配置 Jellyfin 服务器地址和凭据</li>
+    </ul>
+  </div>
+</div>

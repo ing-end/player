@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jellyfin Player - Professional UI</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+      background: #141414;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    .app-container {
+      display: flex;
+      height: 100vh;
+      background: #141414;
+    }
+
+    /* 侧边栏 */
+    .sidebar {
+      width: 220px;
+      background: #000000;
+      border-right: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      flex-direction: column;
+      padding: 24px 0;
+    }
+
+    .logo {
+      padding: 0 24px 32px;
+      font-size: 22px;
+      font-weight: bold;
+      color: #e50914;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .nav-item {
+      padding: 14px 24px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: #b3b3b3;
+      position: relative;
+    }
+
+    .nav-item:hover {
+      color: #fff;
+    }
+
+    .nav-item.active {
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .nav-item.active::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: #e50914;
+    }
+
+    .nav-item svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .nav-section-title {
+      padding: 28px 24px 12px;
+      font-size: 12px;
+      color: #666;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-weight: 600;
+    }
+
+    /* 主内容区 */
+    .main-content {
+      flex: 1;
+      overflow-y: auto;
+      background: #141414;
+    }
+
+    .main-content::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .main-content::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .main-content::-webkit-scrollbar-thumb {
+      background: rgba(255,255,255,0.2);
+      border-radius: 4px;
+    }
+
+    .main-content::-webkit-scrollbar-thumb:hover {
+      background: rgba(255,255,255,0.3);
+    }
+
+    /* Hero Banner */
+    .hero-banner {
+      position: relative;
+      height: 500px;
+      background: linear-gradient(to right, #141414 0%, rgba(20,20,20,0.7) 40%, transparent 100%),
+                  linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      display: flex;
+      align-items: center;
+      padding: 0 60px;
+      overflow: hidden;
+    }
+
+    .hero-banner::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 200px;
+      background: linear-gradient(to top, #141414, transparent);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 580px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #e50914;
+      padding: 6px 14px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      letter-spacing: 0.5px;
+    }
+
+    .hero-title {
+      font-size: 52px;
+      font-weight: bold;
+      margin-bottom: 16px;
+      line-height: 1.1;
+      letter-spacing: -1px;
+    }
+
+    .hero-meta {
+      font-size: 15px;
+      color: #b3b3b3;
+      margin-bottom: 20px;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .meta-tag {
+      padding: 4px 10px;
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 3px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .quality-badge {
+      color: #46d369;
+      font-weight: 600;
+      border: 1px solid #46d369;
+      padding: 4px 10px;
+      border-radius: 3px;
+      font-size: 13px;
+    }
+
+    .hero-description {
+      font-size: 15px;
+      line-height: 1.7;
+      color: #ddd;
+      margin-bottom: 28px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn {
+      padding: 13px 30px;
+      border: none;
+      border-radius: 4px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      letter-spacing: 0.3px;
+    }
+
+    .btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .btn-primary {
+      background: #e50914;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(229, 9, 20, 0.4);
+    }
+
+    .btn-primary:hover {
+      background: #f40612;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(229, 9, 20, 0.5);
+    }
+
+    .btn-secondary {
+      background: rgba(109, 109, 110, 0.7);
+      color: #fff;
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(109, 109, 110, 0.9);
+      transform: translateY(-2px);
+    }
+
+    /* Content Rows */
+    .content-row {
+      padding: 40px 60px 0;
+      position: relative;
+      z-index: 2;
+      margin-top: -80px;
+    }
+
+    .row-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .row-title {
+      font-size: 21px;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .row-title svg {
+      width: 24px;
+      height: 24px;
+      color: #e50914;
+    }
+
+    .see-all {
+      color: #b3b3b3;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .see-all:hover {
+      color: #e50914;
+    }
+
+    .see-all svg {
+      width: 16px;
+      height: 16px;
+      transition: transform 0.2s;
+    }
+
+    .see-all:hover svg {
+      transform: translateX(3px);
+    }
+
+    .media-scroll {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      padding: 10px 0 30px;
+      scroll-behavior: smooth;
+    }
+
+    .media-scroll::-webkit-scrollbar {
+      height: 0;
+    }
+
+    /* Media Cards */
+    .media-card {
+      min-width: 210px;
+      max-width: 210px;
+      border-radius: 6px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      background: #1a1a1a;
+    }
+
+    .media-card:hover {
+      transform: scale(1.07) translateY(-8px);
+      z-index: 10;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.9),
+                  0 0 0 2px rgba(229, 9, 20, 0.3);
+    }
+
+    .card-poster {
+      height: 315px;
+      background: linear-gradient(135deg, #e50914 0%, #b20710 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-poster::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 60%, rgba(0,0,0,0.8) 100%);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .media-card:hover .card-poster::before {
+      opacity: 1;
+    }
+
+    .card-poster.movie-1 { background: linear-gradient(135deg, #e50914 0%, #b20710 100%); }
+    .card-poster.movie-2 { background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%); }
+    .card-poster.movie-3 { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); }
+    .card-poster.movie-4 { background: linear-gradient(135deg, #ee0979 0%, #ff6a00 100%); }
+    .card-poster.series-1 { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+    .card-poster.series-2 { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+
+    .poster-icon {
+      width: 72px;
+      height: 72px;
+      opacity: 0.25;
+      transition: all 0.3s;
+    }
+
+    .media-card:hover .poster-icon {
+      opacity: 0.15;
+      transform: scale(1.1);
+    }
+
+    .play-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      backdrop-filter: blur(2px);
+    }
+
+    .media-card:hover .play-overlay {
+      opacity: 1;
+    }
+
+    .play-button {
+      width: 64px;
+      height: 64px;
+      background: rgba(229, 9, 20, 0.95);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(229, 9, 20, 0.5);
+      transition: all 0.3s ease;
+    }
+
+    .play-button:hover {
+      transform: scale(1.1);
+      background: #e50914;
+    }
+
+    .play-button svg {
+      width: 28px;
+      height: 28px;
+      margin-left: 3px;
+    }
+
+    .card-info {
+      padding: 14px 14px 16px;
+      background: #181818;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: #fff;
+    }
+
+    .card-meta {
+      font-size: 13px;
+      color: #808080;
+      font-weight: 400;
+    }
+
+    .progress-bar {
+      height: 3px;
+      background: rgba(255,255,255,0.15);
+      margin-top: 10px;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #e50914;
+      transition: width 0.4s ease;
+      border-radius: 2px;
+      box-shadow: 0 0 8px rgba(229, 9, 20, 0.4);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/>
+          <line x1="7" y1="2" x2="7" y2="22"/>
+          <line x1="17" y1="2" x2="17" y2="22"/>
+          <line x1="2" y1="12" x2="22" y2="12"/>
+          <line x1="2" y1="7" x2="7" y2="7"/>
+          <line x1="2" y1="17" x2="7" y2="17"/>
+          <line x1="17" y1="7" x2="22" y2="7"/>
+          <line x1="17" y1="17" x2="22" y2="17"/>
+        </svg>
+        JPlayer
+      </div>
+
+      <nav>
+        <div class="nav-item active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+          首页
+        </div>
+        <div class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/>
+            <line x1="7" y1="2" x2="7" y2="22"/>
+            <line x1="17" y1="2" x2="17" y2="22"/>
+            <line x1="2" y1="12" x2="22" y2="12"/>
+          </svg>
+          电影
+        </div>
+        <div class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="7" width="20" height="15" rx="2" ry="2"/>
+            <polyline points="17 2 12 7 7 2"/>
+          </svg>
+          剧集
+        </div>
+
+        <div class="nav-section-title">我的内容</div>
+
+        <div class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+          收藏夹
+        </div>
+        <div class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <polygon points="10 8 16 12 10 16 10 8"/>
+          </svg>
+          继续观看
+        </div>
+      </nav>
+
+      <div style="margin-top: auto; padding: 0 24px; border-top: 1px solid rgba(255,255,255,0.08);">
+        <div class="nav-item" style="margin-top: 16px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          设置
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Hero Banner -->
+      <div class="hero-banner">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+            编辑推荐
+          </div>
+
+          <h1 class="hero-title">沙丘2</h1>
+
+          <div class="hero-meta">
+            <span>2024</span>
+            <span class="meta-tag">PG-13</span>
+            <span>2h 46m</span>
+            <span class="quality-badge">HD</span>
+          </div>
+
+          <p class="hero-description">
+            保罗·厄崔迪与弗雷曼人联合，踏上复仇之路。他必须在他一生挚爱和已知宇宙的命运之间做出抉择，努力阻止只有他能预见的可怕未来。
+          </p>
+
+          <div class="hero-buttons">
+            <button class="btn btn-primary">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="5 3 19 12 5 21 5 3"/>
+              </svg>
+              播放
+            </button>
+            <button class="btn btn-secondary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" y1="16" x2="12" y2="12"/>
+                <line x1="12" y1="8" x2="12.01" y2="8"/>
+              </svg>
+              更多信息
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Continue Watching -->
+      <div class="content-row">
+        <div class="row-header">
+          <h2 class="row-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="5 3 19 12 5 21 5 3"/>
+            </svg>
+            继续观看
+          </h2>
+          <span class="see-all">
+            查看全部
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </span>
+        </div>
+        <div class="media-scroll">
+          <div class="media-card">
+            <div class="card-poster movie-1">
+              <svg class="poster-icon" viewBox="0 0 24 24" fill="white">
+                <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/>
+                <line x1="7" y1="2" x2="7" y2="22"/>
+                <line x1="17" y1="2" x2="17" y2="22"/>
+                <line x1="2" y1="12" x2="22" y2="12"/>
+              </svg>
+              <div class="play-overlay">
+                <div class="play-button">
+                  <svg viewBox="0 0 24 24" fill="white">
+                    <polygon points="5 3 19 12 5 21 5 3"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <div class="card-info">
+              <div class="card-title">星际穿越</div>
+              <div class="card-meta">观看至 01:23:45</div>
+              <div class="progress-bar"><div class="progress-fill" style="width: 65%;"></div></div>
+            </div>
+          </div>
+
+          <div class="media-card">
+            <div class="card-poster series-1">
+              <svg class="poster-icon" viewBox="0 0 24 24" fill="white">
+                <rect x="2" y="7" width="20" height="15" rx="2" ry="2"/>
+                <polyline points="17 2 12 7 7 2"/>
+              </svg>
+              <div class="play-overlay">
+                <div class="play-button">
+                  <svg viewBox="0 0 24 24" fill="white">
+                    <polygon points="5 3 19 12 5 21 5 3"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <div class="card-info">
+              <div class="card-title">进击的巨人 S4</div>
+              <div class="card-meta">E15 · 观看至 00:18:20</div>
+              <div class="progress-bar"><div class="progress-fill" style="width: 75%;"></div></div>
+            </div>
+          </div>
+
+          <div class="media-card">
+            <div class="card-poster movie-2">
+              <svg class="poster-icon" viewBox="0 0 24 24" fill="white">
+                <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/>
+                <line x1="7" y1="2" x2="7" y2="22"/>
+                <line x1="17" y1="2" x2="17" y2="22"/>
+                <line x1="2" y1="12" x2="22" y2="12"/>
+              </svg>
+              <div class="play-overlay">
+                <div class="play-button">
+                  <svg viewBox="0 0 24 24" fill="white">
+                    <polygon points="5 3 19 12 5 21 5 3"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <div class="card-info">
+              <div class="card-title">奥本海默</div>
+              <div class="card-meta">观看至 02:15:30</div>
+              <div class="progress-bar"><div class="progress-fill" style="width: 82%;"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recently Added -->
+      <div class="content-row">
+        <div class="row-header">
+          <h2 class="row-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+            最近添加
+          </h2>
+          <span class="see-all">
+            查看全部
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </span>
+        </div>
+        <div class="media-scroll">
+          <div class="media-card">
+            <div class="card-poster movie-3">
+              <svg class="poster-icon" viewBox="0 0 24 24" fill="white">
+                <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/>
+                <line x1="7" y1="2" x2="7" y2="22"/>
+                <line x1="17" y1="2" x2="17" y2="22"/>
+                <line x1="2" y1="12" x2="22" y2="12"/>
+              </svg>
+              <div class="play-overlay">
+                <div class="play-button">
+                  <svg viewBox="0 0 24 24" fill="white">
+                    <polygon points="5 3 19 12 5 21 5 3"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <div class="card-info">
+              <div class="card-title">盗梦空间</div>
+              <div class="card-meta">2010 · 科幻 · 2h28m</div>
+            </div>
+          </div>
+
+          <div class="media-card">
+            <div class="card-poster series-2">
+              <svg class="poster-icon" viewBox="0 0 24 24" fill="white">
+                <rect x="2" y="7" width="20" height="15" rx="2" ry="2"/>
+                <polyline points="17 2 12 7 7 2"/>
+              </svg>
+              <div class="play-overlay">
+                <div class="play-button">
+                  <svg viewBox="0 0 24 24" fill="white">
+                    <polygon points="5 3 19 12 5 21 5 3"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <div class="card-info">
+              <div class="card-title">咒术回战 S2</div>
+              <div class="card-meta">动画 · 2023</div>
+            </div>
+          </div>
+
+          <div class="media-card">
+            <div class="card-poster movie-4">
+              <svg class="poster-icon" viewBox="0 0 24 24" fill="white">
+                <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/>
+                <line x1="7" y1="2" x2="7" y2="22"/>
+                <line x1="17" y1="2" x2="17" y2="22"/>
+                <line x1="2" y1="12" x2="22" y2="12"/>
+              </svg>
+              <div class="play-overlay">
+                <div class="play-button">
+                  <svg viewBox="0 0 24 24" fill="white">
+                    <polygon points="5 3 19 12 5 21 5 3"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <div class="card-info">
+              <div class="card-title">沙丘2</div>
+              <div class="card-meta">2024 · 科幻 · 2h46m</div>
+            </div>
+          </div>
+
+          <div class="media-card">
+            <div class="card-poster movie-1">
+              <svg class="poster-icon" viewBox="0 0 24 24" fill="white">
+                <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/>
+                <line x1="7" y1="2" x2="7" y2="22"/>
+                <line x1="17" y1="2" x2="17" y2="22"/>
+                <line x1="2" y1="12" x2="22" y2="12"/>
+              </svg>
+              <div class="play-overlay">
+                <div class="play-button">
+                  <svg viewBox="0 0 24 24" fill="white">
+                    <polygon points="5 3 19 12 5 21 5 3"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <div class="card-info">
+              <div class="card-title">银河护卫队3</div>
+              <div class="card-meta">2023 · 动作 · 2h30m</div>
+            </div>
+          </div>
+
+          <div class="media-card">
+            <div class="card-poster series-1">
+              <svg class="poster-icon" viewBox="0 0 24 24" fill="white">
+                <rect x="2" y="7" width="20" height="15" rx="2" ry="2"/>
+                <polyline points="17 2 12 7 7 2"/>
+              </svg>
+              <div class="play-overlay">
+                <div class="play-button">
+                  <svg viewBox="0 0 24 24" fill="white">
+                    <polygon points="5 3 19 12 5 21 5 3"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <div class="card-info">
+              <div class="card-title">葬送的芙莉莲</div>
+              <div class="card-meta">动画 · 2023</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trending Movies -->
+      <div class="content-row">
+        <div class="row-header">
+          <h2 class="row-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+              <polyline points="17 6 23 6 23 12"/>
+            </svg>
+            热门电影
+          </h2>
+          <span class="see-all">
+            查看全部
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </span>
+        </div>
+        <div class="media-scroll">
+          <div class="media-card">
+            <div class="card-poster movie-2">
+              <svg class="poster-icon" viewBox="0 0 24 24" fill="white">
+                <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/>
+                <line x1="7" y1="2" x2="7" y2="22"/>
+                <line x1="17" y1="2" x2="17" y2="22"/>
+                <line x1="2" y1="12" x2="22" y2="12"/>
+              </svg>
+              <div class="play-overlay">
+                <div class="play-button">
+                  <svg viewBox="0 0 24 24" fill="white">
+                    <polygon points="5 3 19 12 5 21 5 3"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <div class="card-info">
+              <div class="card-title">蜘蛛侠：纵横宇宙</div>
+              <div class="card-meta">2023 · 动画</div>
+            </div>
+          </div>
+
+          <div class="media-card">
+            <div class="card-poster movie-3">
+              <svg class="poster-icon" viewBox="0 0 24 24" fill="white">
+                <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/>
+                <line x1="7" y1="2" x2="7" y2="22"/>
+                <line x1="17" y1="2" x2="17" y2="22"/>
+                <line x1="2" y1="12" x2="22" y2="12"/>
+              </svg>
+              <div class="play-overlay">
+                <div class="play-button">
+                  <svg viewBox="0 0 24 24" fill="white">
+                    <polygon points="5 3 19 12 5 21 5 3"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <div class="card-info">
+              <div class="card-title">芭比</div>
+              <div class="card-meta">2023 · 喜剧</div>
+            </div>
+          </div>
+
+          <div class="media-card">
+            <div class="card-poster movie-4">
+              <svg class="poster-icon" viewBox="0 0 24 24" fill="white">
+                <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/>
+                <line x1="7" y1="2" x2="7" y2="22"/>
+                <line x1="17" y1="2" x2="17" y2="22"/>
+                <line x1="2" y1="12" x2="22" y2="12"/>
+              </svg>
+              <div class="play-overlay">
+                <div class="play-button">
+                  <svg viewBox="0 0 24 24" fill="white">
+                    <polygon points="5 3 19 12 5 21 5 3"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <div class="card-info">
+              <div class="card-title">坠落的审判</div>
+              <div class="card-meta">2023 · 剧情</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

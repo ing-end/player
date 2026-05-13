@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jellyfin Player - 流媒体风格 UI</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+      background: #141414;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    .app-container {
+      display: flex;
+      height: 100vh;
+      background: #141414;
+    }
+
+    /* 侧边栏 - Netflix 风格 */
+    .sidebar {
+      width: 220px;
+      background: #000000;
+      border-right: 1px solid #2a2a2a;
+      display: flex;
+      flex-direction: column;
+      padding: 24px 0;
+    }
+
+    .logo {
+      padding: 0 24px 32px;
+      font-size: 24px;
+      font-weight: bold;
+      color: #e50914;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      color: #fff;
+    }
+
+    .nav-item {
+      padding: 14px 24px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #b3b3b3;
+    }
+
+    .nav-item:hover {
+      color: #fff;
+    }
+
+    .nav-item.active {
+      color: #fff;
+      font-weight: 600;
+      border-left: 4px solid #e50914;
+      background: rgba(229, 9, 20, 0.1);
+    }
+
+    .nav-section-title {
+      padding: 24px 24px 12px;
+      font-size: 13px;
+      color: #666;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* 主内容区 */
+    .main-content {
+      flex: 1;
+      overflow-y: auto;
+      background: #141414;
+    }
+
+    .main-content::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .main-content::-webkit-scrollbar-track {
+      background: #141414;
+    }
+
+    .main-content::-webkit-scrollbar-thumb {
+      background: #444;
+      border-radius: 4px;
+    }
+
+    /* Hero 区域 - 类似 Netflix 的横幅 */
+    .hero-banner {
+      position: relative;
+      height: 480px;
+      background: linear-gradient(to right, #141414 0%, transparent 100%),
+                  linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      display: flex;
+      align-items: center;
+      padding: 0 60px;
+      overflow: hidden;
+    }
+
+    .hero-banner::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%231a1a2e"/></svg>');
+      opacity: 0.3;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 550px;
+    }
+
+    .hero-title {
+      font-size: 52px;
+      font-weight: bold;
+      margin-bottom: 16px;
+      line-height: 1.1;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+    }
+
+    .hero-meta {
+      font-size: 16px;
+      color: #b3b3b3;
+      margin-bottom: 20px;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .hero-description {
+      font-size: 16px;
+      line-height: 1.6;
+      color: #ddd;
+      margin-bottom: 28px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 12px;
+    }
+
+    .btn {
+      padding: 12px 28px;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: #e50914;
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: #f40612;
+      transform: scale(1.05);
+    }
+
+    .btn-secondary {
+      background: rgba(109, 109, 110, 0.7);
+      color: #fff;
+      backdrop-filter: blur(4px);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(109, 109, 110, 0.9);
+    }
+
+    /* 内容行 - Netflix 风格的横向滚动 */
+    .content-row {
+      padding: 32px 60px 0;
+      margin-bottom: -8px;
+    }
+
+    .row-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .row-title {
+      font-size: 22px;
+      font-weight: 600;
+      color: #e50914;
+    }
+
+    .see-all {
+      color: #b3b3b3;
+      font-size: 14px;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .see-all:hover {
+      color: #e50914;
+    }
+
+    .media-scroll {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding: 8px 0 24px;
+      scroll-behavior: smooth;
+    }
+
+    .media-scroll::-webkit-scrollbar {
+      height: 0;
+    }
+
+    /* 媒体卡片 - Netflix 风格 */
+    .media-card {
+      min-width: 200px;
+      max-width: 200px;
+      border-radius: 4px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.3s;
+      position: relative;
+      background: #2a2a2a;
+    }
+
+    .media-card:hover {
+      transform: scale(1.08);
+      z-index: 10;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.8);
+    }
+
+    .card-poster {
+      height: 300px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 64px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-poster.movie-1 { background: linear-gradient(135deg, #e50914 0%, #b20710 100%); }
+    .card-poster.movie-2 { background: linear-gradient(135deg, #f5af19 0%, #f12711 100%); }
+    .card-poster.movie-3 { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); }
+    .card-poster.movie-4 { background: linear-gradient(135deg, #ee0979 0%, #ff6a00 100%); }
+    .card-poster.series-1 { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+    .card-poster.series-2 { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+
+    .play-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .media-card:hover .play-overlay {
+      opacity: 1;
+    }
+
+    .play-icon {
+      width: 56px;
+      height: 56px;
+      background: rgba(229, 9, 20, 0.9);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      color: #fff;
+    }
+
+    .card-info {
+      padding: 12px;
+      background: #181818;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-meta {
+      font-size: 12px;
+      color: #808080;
+    }
+
+    /* 进度条（继续观看） */
+    .progress-bar {
+      height: 3px;
+      background: #333;
+      margin-top: 8px;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #e50914;
+      transition: width 0.3s;
+    }
+
+    /* 页面标题区域 */
+    .page-header {
+      padding: 32px 60px 0;
+    }
+
+    .page-title {
+      font-size: 36px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .page-subtitle {
+      color: #808080;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- 侧边导航 -->
+    <aside class="sidebar">
+      <div class="logo">🎬 <span>JPlayer</span></div>
+
+      <nav>
+        <div class="nav-item active">🏠 首页</div>
+        <div class="nav-item">🎥 电影</div>
+        <div class="nav-item">📺 剧集</div>
+
+        <div class="nav-section-title">我的内容</div>
+        <div class="nav-item">⭐ 收藏夹</div>
+        <div class="nav-item">⏱ 继续观看</div>
+      </nav>
+
+      <div style="margin-top: auto; padding: 0 24px; border-top: 1px solid #2a2a2a;">
+        <div class="nav-item" style="margin-top: 16px;">⚙️ 设置</div>
+      </div>
+    </aside>
+
+    <!-- 主内容区 -->
+    <main class="main-content">
+      <!-- Hero Banner -->
+      <div class="hero-banner">
+        <div class="hero-content">
+          <h1 class="hero-title">沙丘2<br><span style="font-size: 32px; color: #e50914;">Dune: Part Two</span></h1>
+          <div class="hero-meta">
+            <span>2024</span>
+            <span style="border: 1px solid #808080; padding: 2px 6px; border-radius: 3px; font-size: 13px;">PG-13</span>
+            <span>2h 46m</span>
+            <span style="color: #46d369;">HD</span>
+          </div>
+          <p class="hero-description">
+            保罗·厄崔迪与弗雷曼人联合，踏上复仇之路。他必须在他一生挚爱和已知宇宙的命运之间做出抉择，努力阻止只有他能预见的可怕未来。
+          </p>
+          <div class="hero-buttons">
+            <button class="btn btn-primary">▶ 播放</button>
+            <button class="btn btn-secondary">ℹ 更多信息</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 继续观看 -->
+      <div class="content-row">
+        <div class="row-header">
+          <h2 class="row-title">▶ 继续观看</h2>
+          <span class="see-all">查看全部 →</span>
+        </div>
+        <div class="media-scroll">
+          <div class="media-card">
+            <div class="card-poster movie-1">🎬
+              <div class="play-overlay"><div class="play-icon">▶</div></div>
+            </div>
+            <div class="card-info">
+              <div class="card-title">星际穿越</div>
+              <div class="card-meta">观看至 01:23:45</div>
+              <div class="progress-bar"><div class="progress-fill" style="width: 65%;"></div></div>
+            </div>
+          </div>
+
+          <div class="media-card">
+            <div class="card-poster series-1">📺
+              <div class="play-overlay"><div class="play-icon">▶</div></div>
+            </div>
+            <div class="card-info">
+              <div class="card-title">进击的巨人 S4</div>
+              <div class="card-meta">E15 · 观看至 00:18:20</div>
+              <div class="progress-bar"><div class="progress-fill" style="width: 75%;"></div></div>
+            </div>
+          </div>
+
+          <div class="media-card">
+            <div class="card-poster movie-2">🎬
+              <div class="play-overlay"><div class="play-icon">▶</div></div>
+            </div>
+            <div class="card-info">
+              <div class="card-title">奥本海默</div>
+              <div class="card-meta">观看至 02:15:30</div>
+              <div class="progress-bar"><div class="progress-fill" style="width: 82%;"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 最近添加 -->
+      <div class="content-row">
+        <div class="row-header">
+          <h2 class="row-title">✨ 最近添加</h2>
+          <span class="see-all">查看全部 →</span>
+        </div>
+        <div class="media-scroll">
+          <div class="media-card">
+            <div class="card-poster movie-3">🎥
+              <div class="play-overlay"><div class="play-icon">▶</div></div>
+            </div>
+            <div class="card-info">
+              <div class="card-title">盗梦空间</div>
+              <div class="card-meta">2010 · 科幻 · 2h28m</div>
+            </div>
+          </div>
+
+          <div class="media-card">
+            <div class="card-poster series-2">📺
+              <div class="play-overlay"><div class="play-icon">▶</div></div>
+            </div>
+            <div class="card-info">
+              <div class="card-title">咒术回战 S2</div>
+              <div class="card-meta">动画 · 2023</div>
+            </div>
+          </div>
+
+          <div class="media-card">
+            <div class="card-poster movie-4">🎥
+              <div class="play-overlay"><div class="play-icon">▶</div></div>
+            </div>
+            <div class="card-info">
+              <div class="card-title">沙丘2</div>
+              <div class="card-meta">2024 · 科幻 · 2h46m</div>
+            </div>
+          </div>
+
+          <div class="media-card">
+            <div class="card-poster movie-1">🎥
+              <div class="play-overlay"><div class="play-icon">▶</div></div>
+            </div>
+            <div class="card-info">
+              <div class="card-title">银河护卫队3</div>
+              <div class="card-meta">2023 · 动作 · 2h30m</div>
+            </div>
+          </div>
+
+          <div class="media-card">
+            <div class="card-poster series-1">📺
+              <div class="play-overlay"><div class="play-icon">▶</div></div>
+            </div>
+            <div class="card-info">
+              <div class="card-title">葬送的芙莉莲</div>
+              <div class="card-meta">动画 · 2023</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 热门电影 -->
+      <div class="content-row">
+        <div class="row-header">
+          <h2 class="row-title">🔥 热门电影</h2>
+          <span class="see-all">查看全部 →</span>
+        </div>
+        <div class="media-scroll">
+          <div class="media-card">
+            <div class="card-poster movie-2">🎬
+              <div class="play-overlay"><div class="play-icon">▶</div></div>
+            </div>
+            <div class="card-info">
+              <div class="card-title">蜘蛛侠：纵横宇宙</div>
+              <div class="card-meta">2023 · 动画</div>
+            </div>
+          </div>
+
+          <div class="media-card">
+            <div class="card-poster movie-3">🎬
+              <div class="play-overlay"><div class="play-icon">▶</div></div>
+            </div>
+            <div class="card-info">
+              <div class="card-title">芭比</div>
+              <div class="card-meta">2023 · 喜剧</div>
+            </div>
+          </div>
+
+          <div class="media-card">
+            <div class="card-poster movie-4">🎬
+              <div class="play-overlay"><div class="play-icon">▶</div></div>
+            </div>
+            <div class="card-info">
+              <div class="card-title">坠落的审判</div>
+              <div class="card-meta">2023 · 剧情</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

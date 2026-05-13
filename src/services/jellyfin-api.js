@@ -1,0 +1,96 @@
+import authService from './auth-service'
+
+class JellyfinAPI {
+  constructor() {
+    this.client = null
+    this.userId = authService.userId
+  }
+
+  _getClient() {
+    if (!this.client) {
+      this.client = authService.getAPIClient()
+    }
+    return this.client
+  }
+
+  resetClient() {
+    this.client = null
+    this.userId = authService.userId
+  }
+
+  async getLibraryViews() {
+    const client = this._getClient()
+    const response = await client.get(`/Users/${this.userId}/Views`)
+    return response.Items || []
+  }
+
+  async getItems(parentId, options = {}) {
+    const client = this._getClient()
+    const params = {
+      parentId,
+      sortBy: options.sortBy || 'SortName',
+      sortOrder: options.sortOrder || 'Ascending',
+      includeItemTypes: options.includeItemTypes || ['Movie', 'Series'],
+      fields: 'Overview,Genres,CommunityRating,DateCreated,MediaStreams,Path',
+      limit: options.limit || 50,
+      startIndex: options.startIndex || 0,
+      ...options
+    }
+
+    delete params.includeItemTypes
+    delete params.sortBy
+    delete params.sortOrder
+    delete params.limit
+    delete params.startIndex
+
+    const response = await client.get('/Items', { params })
+    return {
+      items: response.Items || [],
+      totalRecordCount: response.TotalRecordCount || 0
+    }
+  }
+
+  async getItem(itemId) {
+    const client = this._getClient()
+    const response = await client.get(`/Items/${itemId}`, {
+      params: {
+        fields: 'Overview,Genres,CommunityRating,DateCreated,MediaStreams,Path,People'
+      }
+    })
+    return response
+  }
+
+  async getContinueWatching(limit = 10) {
+    const client = this._getClient()
+    const response = await client.get(`/Users/${this.userId}/Items/Resume`, {
+      params: {
+        limit,
+        fields: 'Overview,UserData,CommunityRating',
+        MediaTypes: 'Video',
+        includeItemTypes: 'Movie,Series'
+      }
+    })
+    return response.Items || []
+  }
+
+  async getLatest(parentId, limit = 20) {
+    const client = this._getClient()
+    const response = await client.get(`/Users/${this.userId}/Items/Latest`, {
+      params: {
+        parentId,
+        limit,
+        fields: 'Overview,CommunityRating,DateCreated',
+        includeItemTypes: 'Movie,Series'
+      }
+    })
+    return response || []
+  }
+
+  getImageUrl(itemId, imageType = 'Primary', maxWidth = 300, quality = 90) {
+    const baseURL = authService.baseURL
+    const token = authService.token
+    return `${baseURL}/Items/${itemId}/Images/${imageType}?maxWidth=${maxWidth}&quality=${quality}&tag=${token}`
+  }
+}
+
+export default new JellyfinAPI()
