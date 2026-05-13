@@ -31,7 +31,7 @@ class JellyfinAPI {
       sortBy: options.sortBy || 'SortName',
       sortOrder: options.sortOrder || 'Ascending',
       includeItemTypes: options.includeItemTypes || ['Movie', 'Series'],
-      fields: 'Overview,Genres,CommunityRating,DateCreated,MediaStreams,Path',
+      fields: 'Overview,Genres,CommunityRating,DateCreated,MediaStreams,Path,ImageTags',
       limit: options.limit || 50,
       startIndex: options.startIndex || 0,
       ...options
@@ -80,7 +80,7 @@ class JellyfinAPI {
     const response = await client.get(`/Users/${this.userId}/Items/Resume`, {
       params: {
         limit,
-        fields: 'Overview,UserData,CommunityRating',
+        fields: 'Overview,UserData,CommunityRating,ImageTags',
         MediaTypes: 'Video',
         includeItemTypes: 'Movie,Series'
       }
