@@ -69,7 +69,7 @@ class JellyfinAPI {
     const client = this._getClient()
     const response = await client.get(`/Items/${itemId}`, {
       params: {
-        fields: 'Overview,Genres,CommunityRating,DateCreated,MediaStreams,Path,People'
+        fields: 'Overview,Genres,CommunityRating,DateCreated,MediaStreams,Path,People,ImageTags'
       }
     })
     return response
@@ -94,7 +94,7 @@ class JellyfinAPI {
       params: {
         parentId,
         limit,
-        fields: 'Overview,CommunityRating,DateCreated',
+        fields: 'Overview,CommunityRating,DateCreated,ImageTags',
         includeItemTypes: 'Movie,Series'
       }
     })
@@ -106,12 +106,24 @@ class JellyfinAPI {
 
     const imageTypes = ['Primary', 'Backdrop', 'Thumb']
 
+    console.log('[getBestImageUrl] mediaItem:', {
+      id: mediaItem.Id,
+      name: mediaItem.Name,
+      type: mediaItem.Type,
+      ImageTags: mediaItem.ImageTags,
+      ImageTagsEntries: mediaItem.ImageTags ? Object.entries(mediaItem.ImageTags) : 'undefined'
+    })
+
     for (const type of imageTypes) {
-      if (mediaItem.ImageTags?.[type]) {
+      const hasImage = mediaItem.ImageTags?.[type]
+      console.log(`[getBestImageUrl] 检查 ${type} 类型:`, hasImage)
+      if (hasImage) {
+        console.log(`[getBestImageUrl] 使用 ${type} 图片`)
         return this.getImageUrl(mediaItem.Id, type, maxWidth, quality)
       }
     }
 
+    console.log('[getBestImageUrl] 未找到任何图片类型，返回null')
     return null
   }
 
