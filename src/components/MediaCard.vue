@@ -7,6 +7,25 @@
         :alt="media.Name"
         loading="lazy"
       />
+      
+      <!-- 电影图标 -->
+      <svg v-else-if="iconType === 'movie'" class="default-icon" viewBox="0 0 24 24" fill="white">
+        <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/>
+        <line x1="7" y1="2" x2="7" y2="22"/>
+        <line x1="17" y1="2" x2="17" y2="22"/>
+        <line x1="2" y1="12" x2="22" y2="12"/>
+      </svg>
+      
+      <!-- 剧集图标 -->
+      <svg v-else-if="iconType === 'series'" class="default-icon" viewBox="0 0 24 24" fill="white">
+        <rect x="2" y="7" width="20" height="15" rx="2" ry="2"/>
+        <polyline points="17 2 12 7 7 2"/>
+      </svg>
+      
+      <!-- 通用图标 -->
+      <svg v-else class="default-icon" viewBox="0 0 24 24" fill="white">
+        <polygon points="5 3 19 12 5 21 5 3"/>
+      </svg>
 
       <div class="play-overlay">
         <div class="play-button" @click.stop="$emit('play', media)">
@@ -50,10 +69,14 @@ const props = defineProps({
 defineEmits(['click', 'play'])
 
 const imageUrl = computed(() => {
-  if (props.media.Id) {
-    return jellyfinApi.getImageUrl(props.media.Id, 'Primary', 300)
-  }
-  return null
+  return jellyfinApi.getBestImageUrl(props.media, 300)
+})
+
+const iconType = computed(() => {
+  const type = props.media.Type
+  if (type === 'Movie') return 'movie'
+  if (type === 'Series' || type === 'Episode') return 'series'
+  return 'default'
 })
 
 const metaText = computed(() => {
@@ -105,7 +128,7 @@ const progressPercent = computed(() => {
 
 .card-poster {
   height: var(--card-height);
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #e50914 0%, #ff6b35 100%);
   position: relative;
   overflow: hidden;
   display: flex;
@@ -117,6 +140,12 @@ const progressPercent = computed(() => {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.default-icon {
+  width: 72px;
+  height: 72px;
+  opacity: 0.25;
 }
 
 .play-overlay {
