@@ -108,27 +108,14 @@ class JellyfinAPI {
 
     // 创建一个副本以安全地访问 ImageTags
     const imageTags = mediaItem.ImageTags ? {...mediaItem.ImageTags} : {}
-    const imageTagsEntries = Object.entries(imageTags)
-
-    console.log('[getBestImageUrl] mediaItem:', {
-      id: mediaItem.Id,
-      name: mediaItem.Name,
-      type: mediaItem.Type,
-      ImageTags: imageTags,
-      ImageTagsEntries: imageTagsEntries,
-      hasImageTags: !!mediaItem.ImageTags
-    })
 
     for (const type of imageTypes) {
       const hasImage = imageTags[type]
-      console.log(`[getBestImageUrl] 检查 ${type} 类型:`, hasImage)
       if (hasImage) {
-        console.log(`[getBestImageUrl] 使用 ${type} 图片`)
         return this.getImageUrl(mediaItem.Id, type, maxWidth, quality)
       }
     }
 
-    console.log('[getBestImageUrl] 未找到任何图片类型，返回null')
     return null
   }
 
