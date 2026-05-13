@@ -12,11 +12,31 @@
     <div class="detail-content">
       <div class="poster-section">
         <div class="poster-image">
+          <!-- Primary图片 -->
           <img
             v-if="posterUrl"
             :src="posterUrl"
             :alt="media.Name"
           />
+          
+          <!-- 电影图标 -->
+          <svg v-else-if="iconType === 'movie'" class="default-icon" viewBox="0 0 24 24" fill="white">
+            <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/>
+            <line x1="7" y1="2" x2="7" y2="22"/>
+            <line x1="17" y1="2" x2="17" y2="22"/>
+            <line x1="2" y1="12" x2="22" y2="12"/>
+          </svg>
+          
+          <!-- 剧集图标 -->
+          <svg v-else-if="iconType === 'series'" class="default-icon" viewBox="0 0 24 24" fill="white">
+            <rect x="2" y="7" width="20" height="15" rx="2" ry="2"/>
+            <polyline points="17 2 12 7 7 2"/>
+          </svg>
+          
+          <!-- 通用图标 -->
+          <svg v-else class="default-icon" viewBox="0 0 24 24" fill="white">
+            <polygon points="5 3 19 12 5 21 5 3"/>
+          </svg>
         </div>
       </div>
 
@@ -95,9 +115,16 @@ const media = computed(() => mediaStore.currentMedia)
 
 const posterUrl = computed(() => {
   if (media.value?.Id) {
-    return jellyfinApi.getImageUrl(media.value.Id, 'Primary', 600)
+    return jellyfinApi.getBestImageUrl(media.value, 600)
   }
   return null
+})
+
+const iconType = computed(() => {
+  const type = media.value?.Type
+  if (type === 'Movie') return 'movie'
+  if (type === 'Series' || type === 'Episode') return 'series'
+  return 'default'
 })
 
 const year = computed(() => {
@@ -182,14 +209,23 @@ function goBack() {
   height: 450px;
   border-radius: var(--radius-lg);
   overflow: hidden;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #e50914 0%, #ff6b35 100%);
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .poster-image img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.default-icon {
+  width: 120px;
+  height: 120px;
+  opacity: 0.25;
 }
 
 .info-section {
