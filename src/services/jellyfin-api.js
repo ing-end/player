@@ -37,13 +37,28 @@ class JellyfinAPI {
       ...options
     }
 
+    const sortBy = params.sortBy
+    const sortOrder = params.sortOrder
+    const includeItemTypes = params.includeItemTypes
+    const limit = params.limit
+    const startIndex = params.startIndex
+
     delete params.includeItemTypes
     delete params.sortBy
     delete params.sortOrder
     delete params.limit
     delete params.startIndex
 
-    const response = await client.get('/Items', { params })
+    const response = await client.get('/Items', { 
+      params: {
+        ...params,
+        sortBy,
+        sortOrder,
+        includeItemTypes,
+        limit,
+        startIndex
+      }
+    })
     return {
       items: response.Items || [],
       totalRecordCount: response.TotalRecordCount || 0
