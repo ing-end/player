@@ -104,7 +104,7 @@ class JellyfinAPI {
   getBestImageUrl(mediaItem, maxWidth = 300, quality = 90) {
     if (!mediaItem?.Id) return null
 
-    const imageTypes = ['Primary', 'Backdrop', 'Thumb', 'Banner', 'Logo']
+    const imageTypes = ['Primary', 'Art', 'Backdrop', 'Banner', 'Logo', 'Thumb', 'Disc']
 
     // 创建一个副本以安全地访问 ImageTags
     const imageTags = mediaItem.ImageTags ? {...mediaItem.ImageTags} : {}
