@@ -50,9 +50,9 @@
 <script setup>
 import { computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
-import { useMediaStore } from '@/stores/media-store'
-import HeroBanner from '@/components/HeroBanner.vue'
-import ContentRow from '@/components/ContentRow.vue'
+import { useMediaStore } from '@renderer/stores/media-store'
+import HeroBanner from '@renderer/components/HeroBanner.vue'
+import ContentRow from '@renderer/components/ContentRow.vue'
 
 const router = useRouter()
 const mediaStore = useMediaStore()

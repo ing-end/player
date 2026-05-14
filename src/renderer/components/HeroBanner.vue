@@ -42,7 +42,7 @@
 <script setup>
 import { computed } from 'vue'
 import PlayButton from './PlayButton.vue'
-import { formatDate, formatDuration } from '@/utils/formatters'
+import { formatDate, formatDuration } from '@renderer/utils/formatters'
 
 const props = defineProps({
   featuredItem: {

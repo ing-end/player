@@ -48,8 +48,8 @@
 <script setup>
 import { ref, computed, onMounted, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { useMediaStore } from '@/stores/media-store'
-import MediaCard from '@/components/MediaCard.vue'
+import { useMediaStore } from '@renderer/stores/media-store'
+import MediaCard from '@renderer/components/MediaCard.vue'
 
 const route = useRoute()
 const router = useRouter()

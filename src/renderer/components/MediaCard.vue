@@ -52,8 +52,8 @@
 
 <script setup>
 import { computed } from 'vue'
-import jellyfinApi from '@/services/jellyfin-api'
-import { formatDate } from '@/utils/formatters'
+import jellyfinApi from '@renderer/services/jellyfin-api'
+import { formatDate } from '@renderer/utils/formatters'
 
 const props = defineProps({
   media: {

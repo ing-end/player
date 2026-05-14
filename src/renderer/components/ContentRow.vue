@@ -32,7 +32,7 @@
 
 <script setup>
 import { useRouter } from 'vue-router'
-import { useMediaStore } from '@/stores/media-store'
+import { useMediaStore } from '@renderer/stores/media-store'
 import MediaCard from './MediaCard.vue'
 
 defineProps({

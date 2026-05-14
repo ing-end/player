@@ -1,29 +1,29 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import { useAuthStore } from '@/stores/auth-store'
+import { useAuthStore } from '@renderer/stores/auth-store'
 
 const routes = [
   {
     path: '/login',
     name: 'Login',
-    component: () => import('@/views/LoginView.vue'),
+    component: () => import('@renderer/views/LoginView.vue'),
     meta: { requiresAuth: false }
   },
   {
     path: '/',
     name: 'Home',
-    component: () => import('@/views/HomeView.vue'),
+    component: () => import('@renderer/views/HomeView.vue'),
     meta: { requiresAuth: true }
   },
   {
     path: '/library/:libraryId?',
     name: 'Library',
-    component: () => import('@/views/LibraryView.vue'),
+    component: () => import('@renderer/views/LibraryView.vue'),
     meta: { requiresAuth: true }
   },
   {
     path: '/detail/:id',
     name: 'Detail',
-    component: () => import('@/views/DetailView.vue'),
+    component: () => import('@renderer/views/DetailView.vue'),
     meta: { requiresAuth: true }
   }
 ]

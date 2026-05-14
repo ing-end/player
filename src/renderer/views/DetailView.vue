@@ -102,10 +102,10 @@
 <script setup>
 import { computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { useMediaStore } from '@/stores/media-store'
-import PlayButton from '@/components/PlayButton.vue'
-import jellyfinApi from '@/services/jellyfin-api'
-import { formatDate, formatDuration, formatRating } from '@/utils/formatters'
+import { useMediaStore } from '@renderer/stores/media-store'
+import PlayButton from '@renderer/components/PlayButton.vue'
+import jellyfinApi from '@renderer/services/jellyfin-api'
+import { formatDate, formatDuration, formatRating } from '@renderer/utils/formatters'
 
 const route = useRoute()
 const router = useRouter()

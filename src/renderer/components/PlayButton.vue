@@ -16,7 +16,7 @@
 
 <script setup>
 import { ref } from 'vue'
-import { useMediaStore } from '@/stores/media-store'
+import { useMediaStore } from '@renderer/stores/media-store'
 
 const props = defineProps({
   mediaId: {

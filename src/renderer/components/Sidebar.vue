@@ -39,8 +39,8 @@
 <script setup>
 import { h, computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { useAuthStore } from '@/stores/auth-store'
-import { useMediaStore } from '@/stores/media-store'
+import { useAuthStore } from '@renderer/stores/auth-store'
+import { useMediaStore } from '@renderer/stores/media-store'
 
 const route = useRoute()
 const router = useRouter()

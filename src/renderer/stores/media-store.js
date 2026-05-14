@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import jellyfinApi from '@/services/jellyfin-api'
+import jellyfinApi from '@renderer/services/jellyfin-api'
 
 export const useMediaStore = defineStore('media', {
   state: () => ({

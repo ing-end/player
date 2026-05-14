@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia'
-import authService from '@/services/auth-service'
-import jellyfinApi from '@/services/jellyfin-api'
-import { useMediaStore } from '@/stores/media-store'
+import authService from '@renderer/services/auth-service'
+import jellyfinApi from '@renderer/services/jellyfin-api'
+import { useMediaStore } from '@renderer/stores/media-store'
 
 export const useAuthStore = defineStore('auth', {
   state: () => ({

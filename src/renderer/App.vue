@@ -15,9 +15,9 @@
 <script setup>
 import { computed, watch } from 'vue'
 import { useRoute } from 'vue-router'
-import { useAuthStore } from '@/stores/auth-store'
-import Sidebar from '@/components/Sidebar.vue'
-import TitleBar from '@/components/TitleBar.vue'
+import { useAuthStore } from '@renderer/stores/auth-store'
+import Sidebar from '@renderer/components/Sidebar.vue'
+import TitleBar from '@renderer/components/TitleBar.vue'
 
 const route = useRoute()
 const authStore = useAuthStore()
