@@ -7,7 +7,7 @@
         "dev": "electron-vite dev",
         "build": "electron-vite build",
         "preview": "electron-vite preview",
-        "electron:build": "electron-vite build && electron-builder"
+        "electron:build": "electron-vite build && electron-builder --win"
     },
     "dependencies": {
         "axios": "^1.6.7",

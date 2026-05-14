@@ -3,22 +3,18 @@ productName: JPlayer
 copyright: Copyright © 2026
 
 directories:
-  output: release
+  output: dist
   buildResources: build
 
 files:
   - out/**/*
-  - package.json
 
 win:
+  executableName: JPlayer
   target:
-    - target: nsis
+    - target: zip
       arch:
         - x64
-  icon: public/icon.ico
-  requestedExecutionLevel: asInvoker
 
-nsis:
-  oneClick: false
-  allowToChangeInstallationDirectory: true
-  createDesktopShortcut: true
+electronDownload:
+  mirror: https://npmmirror.com/mirrors/electron/
