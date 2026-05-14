@@ -32,7 +32,7 @@ class JellyfinAPI {
       sortOrder: options.sortOrder || 'Ascending',
       includeItemTypes: options.includeItemTypes || ['Movie', 'Series'],
       fields: 'Overview,Genres,CommunityRating,DateCreated,MediaStreams,Path,ImageTags',
-      limit: options.limit || 50,
+      limit: options.limit || 1000,
       startIndex: options.startIndex || 0,
       ...options
     }
@@ -59,9 +59,34 @@ class JellyfinAPI {
         startIndex
       }
     })
+    
+    let allItems = response.Items || []
+    const totalRecordCount = response.TotalRecordCount || 0
+    
+    // 如果还有更多数据，继续获取
+    let currentStartIndex = startIndex + limit
+    while (currentStartIndex < totalRecordCount) {
+      const nextResponse = await client.get('/Items', { 
+        params: {
+          ...params,
+          sortBy,
+          sortOrder,
+          includeItemTypes,
+          limit,
+          startIndex: currentStartIndex
+        }
+      })
+      
+      const nextItems = nextResponse.Items || []
+      if (nextItems.length === 0) break
+      
+      allItems = allItems.concat(nextItems)
+      currentStartIndex += limit
+    }
+    
     return {
-      items: response.Items || [],
-      totalRecordCount: response.TotalRecordCount || 0
+      items: allItems,
+      totalRecordCount
     }
   }
 
@@ -106,13 +131,22 @@ class JellyfinAPI {
 
     const imageTypes = ['Primary', 'Art', 'Backdrop', 'Banner', 'Logo', 'Thumb', 'Disc']
 
-    // 创建一个副本以安全地访问 ImageTags
+    // 首先检查 ImageTags
     const imageTags = mediaItem.ImageTags ? {...mediaItem.ImageTags} : {}
 
     for (const type of imageTypes) {
       const hasImage = imageTags[type]
       if (hasImage) {
         return this.getImageUrl(mediaItem.Id, type, maxWidth, quality)
+      }
+    }
+
+    // 如果 ImageTags 为空，检查 ImageBlurHashes
+    if (mediaItem.ImageBlurHashes) {
+      for (const type of imageTypes) {
+        if (mediaItem.ImageBlurHashes[type]) {
+          return this.getImageUrl(mediaItem.Id, type, maxWidth, quality)
+        }
       }
     }
 
