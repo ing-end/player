@@ -1,4 +1,5 @@
-const { shell } = require('electron')
+import { shell } from 'electron'
+import fs from 'fs/promises'
 
 class FileOpener {
   static async openInDefaultPlayer(filePath) {
@@ -26,7 +27,6 @@ class FileOpener {
 
   static async checkPathAccessible(filePath) {
     try {
-      const fs = require('fs').promises
       await fs.access(filePath, fs.constants.R_OK)
       return true
     } catch {
@@ -35,4 +35,4 @@ class FileOpener {
   }
 }
 
-module.exports = FileOpener
+export default FileOpener

@@ -1,6 +1,10 @@
-const { app, BrowserWindow, nativeImage } = require('electron')
-const path = require('path')
-const { registerIpcHandlers, setMainWindow } = require('./ipc-handlers')
+import { app, BrowserWindow, nativeImage } from 'electron'
+import path from 'path'
+import { fileURLToPath } from 'url'
+import { registerIpcHandlers, setMainWindow } from './ipc-handlers.js'
+
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = path.dirname(__filename)
 
 let mainWindow = null
 

@@ -1,5 +1,5 @@
-const { ipcMain } = require('electron')
-const FileOpener = require('./file-opener')
+import { ipcMain } from 'electron'
+import FileOpener from './file-opener.js'
 
 let mainWindow = null
 
@@ -47,4 +47,4 @@ function registerIpcHandlers() {
   console.log('[IPC] ✅ 所有处理器已注册')
 }
 
-module.exports = { registerIpcHandlers, setMainWindow }
+export { registerIpcHandlers, setMainWindow }
